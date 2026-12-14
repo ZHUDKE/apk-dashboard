@@ -1,13 +1,13 @@
 import { createBrowserRouter, Navigate } from 'react-router';
 import { RequireAuth } from '@/features/auth';
-import { AppLayout } from './layout/AppLayout';
-import { DashboardPage } from '@/pages/DashboardPage';
-import { JobsPage } from '@/pages/JobsPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
-import { SamplePage } from '@/pages/SamplePage';
-import { SettingsPage } from '@/pages/SettingsPage';
+import { AppLayout } from './layout/AppLayout';
 
+/**
+ * Heavy pages are loaded on demand. Recharts and React Flow end up in their own
+ * chunks, so the login screen does not download chart and graph code.
+ */
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   {
@@ -19,10 +19,10 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <Navigate to="/dashboard" replace /> },
-      { path: 'dashboard', element: <DashboardPage /> },
-      { path: 'jobs', element: <JobsPage /> },
-      { path: 'samples/:sha256', element: <SamplePage /> },
-      { path: 'settings', element: <SettingsPage /> },
+      { path: 'dashboard', lazy: async () => ({ Component: (await import('@/pages/DashboardPage')).DashboardPage }) },
+      { path: 'jobs', lazy: async () => ({ Component: (await import('@/pages/JobsPage')).JobsPage }) },
+      { path: 'samples/:sha256', lazy: async () => ({ Component: (await import('@/pages/SamplePage')).SamplePage }) },
+      { path: 'settings', lazy: async () => ({ Component: (await import('@/pages/SettingsPage')).SettingsPage }) },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

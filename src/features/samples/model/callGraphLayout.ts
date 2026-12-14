@@ -16,24 +16,43 @@ export const MAX_ROWS_PER_COLUMN = 9;
 /**
  * Simple layered layout, left to right. A node's layer is the length of the
  * longest call chain that reaches it from an entry point (a node without callers).
- * Cycles are broken by ignoring edges that point back to a node on the current path.
+ * Recursive calls create cycles, so back edges found by a depth-first search are
+ * ignored before the layers are computed.
  */
 export function layoutCallGraph(graph: CallGraph): PositionedNode[] {
+  const callees = new Map<string, string[]>();
+  graph.nodes.forEach((n) => callees.set(n.id, []));
+  graph.edges.forEach((e) => callees.get(e.source)?.push(e.target));
+
+  // 1. Depth-first search marks edges that point back to a node on the current path.
+  const backEdges = new Set<string>();
+  const state = new Map<string, 'active' | 'done'>();
+  const visit = (id: string) => {
+    state.set(id, 'active');
+    for (const target of callees.get(id) ?? []) {
+      const targetState = state.get(target);
+      if (targetState === 'active') backEdges.add(`${id}->${target}`);
+      else if (targetState === undefined) visit(target);
+    }
+    state.set(id, 'done');
+  };
+  const hasCaller = new Set(graph.edges.map((e) => e.target));
+  graph.nodes.filter((n) => !hasCaller.has(n.id)).forEach((n) => visit(n.id));
+  graph.nodes.filter((n) => !state.has(n.id)).forEach((n) => visit(n.id)); // nodes reachable only through a cycle
+
+  // 2. Longest path from an entry point on the remaining acyclic graph.
   const callers = new Map<string, string[]>();
   graph.nodes.forEach((n) => callers.set(n.id, []));
-  graph.edges.forEach((e) => callers.get(e.target)?.push(e.source));
+  graph.edges
+    .filter((e) => !backEdges.has(`${e.source}->${e.target}`))
+    .forEach((e) => callers.get(e.target)?.push(e.source));
 
   const layer = new Map<string, number>();
-  const visiting = new Set<string>();
-
   const depth = (id: string): number => {
     const known = layer.get(id);
     if (known !== undefined) return known;
-    if (visiting.has(id)) return 0;
-    visiting.add(id);
     const parents = callers.get(id) ?? [];
     const value = parents.length === 0 ? 0 : Math.max(...parents.map(depth)) + 1;
-    visiting.delete(id);
     layer.set(id, value);
     return value;
   };

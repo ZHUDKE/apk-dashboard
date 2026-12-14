@@ -26,4 +26,7 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-]);
+], {
+  // "/" locally, "/apk-dashboard/" on GitHub Pages.
+  basename: import.meta.env.BASE_URL,
+});

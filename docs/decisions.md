@@ -26,3 +26,4 @@ Small decisions taken while building the project. Each entry says what was chose
 - **Mock server persistence.** Jobs and settings of the mock server are mirrored to `localStorage`. Without this, a page reload would reset settings that an admin had just saved, which looks like a bug during a demo.
 - **Mock tokens.** The token is `mock-token-<userId>`. It is not a JWT because nothing in the frontend needs to decode it.
 - **React Flow attribution stays visible.** Hiding it is reserved for React Flow Pro subscribers.
+- **GitHub Pages deployment.** The base path comes from the `BASE_PATH` environment variable and defaults to `/`. Only the Pages workflow sets it, so local development and tests are unchanged. The router uses `import.meta.env.BASE_URL` as `basename`, and MSW loads its worker from the same base. A copy of `index.html` named `404.html` handles reloads on client routes, which is the usual workaround for static hosts without rewrites.

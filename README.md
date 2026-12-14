@@ -31,6 +31,16 @@ npm run dev          # http://localhost:5173
 
 The mock API is controlled by `VITE_USE_MOCKS` in `.env` and is `true` by default, so `npm run build && npm run preview` works without a backend. Jobs and settings of the mock server are kept in `localStorage`. To start from a clean state, clear the site data in the browser.
 
+## Deployment to GitHub Pages
+
+The workflow `.github/workflows/deploy.yml` runs lint, tests and the build on every push to `main` and publishes `dist/` to GitHub Pages. The live demo is at <https://zhudke.github.io/apk-dashboard/>.
+
+- The build sets `BASE_PATH=/<repo>/`, because Pages serves the app from a subfolder. Vite, React Router and the MSW worker all read this base, so local `npm run dev` still runs at `/`.
+- `index.html` is copied to `404.html`, so a reload on a client route such as `/apk-dashboard/jobs` opens the app.
+- The mock API runs in the visitor's browser, so the site needs no backend.
+
+One time setup: in the repository open Settings, Pages and choose **GitHub Actions** as the source.
+
 ## Demo accounts
 
 | Email | Password | Role |

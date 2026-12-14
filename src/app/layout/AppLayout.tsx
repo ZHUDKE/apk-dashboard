@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router';
+import { UserMenuContainer } from '@/features/auth';
 import styles from './AppLayout.module.css';
 
 const NAV_ITEMS = [
@@ -35,6 +36,9 @@ export function AppLayout() {
       <div className={styles.main}>
         <header className={styles.header}>
           <span className={styles.headerTitle}>Android APK classification by features and call graphs</span>
+          <div className={styles.headerRight}>
+            <UserMenuContainer />
+          </div>
         </header>
         <main className={styles.content}>
           <Outlet />

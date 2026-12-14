@@ -44,3 +44,9 @@ export const SHA256_PATTERN = /^[a-f0-9]{64}$/i;
 export function isSha256(value: string): boolean {
   return SHA256_PATTERN.test(value.trim());
 }
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function isEmail(value: string): boolean {
+  return EMAIL_PATTERN.test(value.trim());
+}

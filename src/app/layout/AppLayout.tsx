@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 import { UserMenuContainer } from '@/features/auth';
+import { LastSampleLinkContainer } from '@/features/samples';
 import styles from './AppLayout.module.css';
 
 const NAV_ITEMS = [
@@ -29,6 +30,7 @@ export function AppLayout() {
             </NavLink>
           ))}
         </nav>
+        <LastSampleLinkContainer className={styles.recent} />
         <p className={styles.disclaimer}>
           All data is synthetic. It is not output of the thesis model.
         </p>

@@ -1,0 +1,313 @@
+{
+  "sha256": "a3f9c9a8e79c9d9cbcc1c2792521778ce7e5f01936a40c5e41d837ce46ad289d",
+  "nodes": [
+    {
+      "id": "a0",
+      "label": "Analytics.track",
+      "kind": "app"
+    },
+    {
+      "id": "a1",
+      "label": "MainActivity.onCreate",
+      "kind": "app"
+    },
+    {
+      "id": "a2",
+      "label": "Utils.getDeviceInfo",
+      "kind": "app"
+    },
+    {
+      "id": "a3",
+      "label": "Updater.downloadApk",
+      "kind": "app"
+    },
+    {
+      "id": "a4",
+      "label": "ContactsUploader.run",
+      "kind": "app"
+    },
+    {
+      "id": "a5",
+      "label": "BootReceiver.onReceive",
+      "kind": "app"
+    },
+    {
+      "id": "a6",
+      "label": "Utils.isEmulator",
+      "kind": "app"
+    },
+    {
+      "id": "a7",
+      "label": "OverlayManager.show",
+      "kind": "app"
+    },
+    {
+      "id": "a8",
+      "label": "SplashActivity.onCreate",
+      "kind": "app"
+    },
+    {
+      "id": "a9",
+      "label": "PayloadLoader.decrypt",
+      "kind": "app"
+    },
+    {
+      "id": "a10",
+      "label": "SyncService.onStartCommand",
+      "kind": "app"
+    },
+    {
+      "id": "a11",
+      "label": "AccessibilityHelper.onEvent",
+      "kind": "app"
+    },
+    {
+      "id": "f0",
+      "label": "Thread.start",
+      "kind": "framework"
+    },
+    {
+      "id": "f1",
+      "label": "Context.getSystemService",
+      "kind": "framework"
+    },
+    {
+      "id": "f2",
+      "label": "AlarmManager.setRepeating",
+      "kind": "framework"
+    },
+    {
+      "id": "f3",
+      "label": "Activity.startActivity",
+      "kind": "framework"
+    },
+    {
+      "id": "f4",
+      "label": "Handler.postDelayed",
+      "kind": "framework"
+    },
+    {
+      "id": "f5",
+      "label": "SharedPreferences.edit",
+      "kind": "framework"
+    },
+    {
+      "id": "f6",
+      "label": "Intent.<init>",
+      "kind": "framework"
+    },
+    {
+      "id": "f7",
+      "label": "Context.startService",
+      "kind": "framework"
+    },
+    {
+      "id": "f8",
+      "label": "HttpURLConnection.connect",
+      "kind": "framework"
+    },
+    {
+      "id": "f9",
+      "label": "Log.d",
+      "kind": "framework"
+    },
+    {
+      "id": "s0",
+      "label": "AccessibilityService.performGlobalAction",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s1",
+      "label": "SmsManager.sendTextMessage",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s2",
+      "label": "ContentResolver.query(Contacts)",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s3",
+      "label": "DevicePolicyManager.lockNow",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s4",
+      "label": "WindowManager.addView(TYPE_APPLICATION_OVERLAY)",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s5",
+      "label": "AudioRecord.startRecording",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s6",
+      "label": "NotificationListenerService.getActiveNotifications",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s7",
+      "label": "TelephonyManager.getLine1Number",
+      "kind": "sensitive_api"
+    }
+  ],
+  "edges": [
+    {
+      "source": "a2",
+      "target": "a3"
+    },
+    {
+      "source": "a1",
+      "target": "a4"
+    },
+    {
+      "source": "a1",
+      "target": "a5"
+    },
+    {
+      "source": "a0",
+      "target": "a6"
+    },
+    {
+      "source": "a2",
+      "target": "a7"
+    },
+    {
+      "source": "a2",
+      "target": "a8"
+    },
+    {
+      "source": "a1",
+      "target": "a9"
+    },
+    {
+      "source": "a1",
+      "target": "a10"
+    },
+    {
+      "source": "a1",
+      "target": "a11"
+    },
+    {
+      "source": "a3",
+      "target": "a6"
+    },
+    {
+      "source": "a5",
+      "target": "a11"
+    },
+    {
+      "source": "a9",
+      "target": "a11"
+    },
+    {
+      "source": "a10",
+      "target": "a11"
+    },
+    {
+      "source": "a4",
+      "target": "f0"
+    },
+    {
+      "source": "a4",
+      "target": "f1"
+    },
+    {
+      "source": "a9",
+      "target": "f2"
+    },
+    {
+      "source": "a3",
+      "target": "f3"
+    },
+    {
+      "source": "a11",
+      "target": "f4"
+    },
+    {
+      "source": "a9",
+      "target": "f5"
+    },
+    {
+      "source": "a3",
+      "target": "f6"
+    },
+    {
+      "source": "a7",
+      "target": "f7"
+    },
+    {
+      "source": "a8",
+      "target": "f8"
+    },
+    {
+      "source": "a4",
+      "target": "f9"
+    },
+    {
+      "source": "a5",
+      "target": "s0"
+    },
+    {
+      "source": "a6",
+      "target": "s1"
+    },
+    {
+      "source": "a4",
+      "target": "s2"
+    },
+    {
+      "source": "a7",
+      "target": "s3"
+    },
+    {
+      "source": "a7",
+      "target": "s4"
+    },
+    {
+      "source": "a7",
+      "target": "s5"
+    },
+    {
+      "source": "a7",
+      "target": "s6"
+    },
+    {
+      "source": "a4",
+      "target": "s7"
+    },
+    {
+      "source": "a5",
+      "target": "s2"
+    },
+    {
+      "source": "a1",
+      "target": "s3"
+    },
+    {
+      "source": "a3",
+      "target": "f8"
+    },
+    {
+      "source": "a3",
+      "target": "f9"
+    },
+    {
+      "source": "a4",
+      "target": "f2"
+    },
+    {
+      "source": "a10",
+      "target": "f8"
+    },
+    {
+      "source": "a1",
+      "target": "s2"
+    },
+    {
+      "source": "a5",
+      "target": "s6"
+    }
+  ]
+}

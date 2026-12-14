@@ -1,0 +1,42 @@
+[
+  {
+    "feature": "permission.SEND_SMS",
+    "importance": 0.361
+  },
+  {
+    "feature": "api.DexClassLoader",
+    "importance": 0.247
+  },
+  {
+    "feature": "graph.embedding_dim_12",
+    "importance": 0.212
+  },
+  {
+    "feature": "permission.BIND_ACCESSIBILITY_SERVICE",
+    "importance": 0.135
+  },
+  {
+    "feature": "api.Runtime.exec",
+    "importance": 0.116
+  },
+  {
+    "feature": "graph.sensitive_api_reachability",
+    "importance": 0.098
+  },
+  {
+    "feature": "permission.READ_CONTACTS",
+    "importance": 0.063
+  },
+  {
+    "feature": "graph.embedding_dim_47",
+    "importance": 0.054
+  },
+  {
+    "feature": "manifest.receiver_BOOT_COMPLETED",
+    "importance": 0.041
+  },
+  {
+    "feature": "api.Cipher.doFinal",
+    "importance": 0.03
+  }
+]

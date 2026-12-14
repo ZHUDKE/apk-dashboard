@@ -1,0 +1,398 @@
+{
+  "sha256": "5386e36bcc4f7b31f12696b461c3ee2b9d53d86ad16b9d935051773eb77245e4",
+  "nodes": [
+    {
+      "id": "a0",
+      "label": "SmsReceiver.onReceive",
+      "kind": "app"
+    },
+    {
+      "id": "a1",
+      "label": "SyncService.onStartCommand",
+      "kind": "app"
+    },
+    {
+      "id": "a2",
+      "label": "Notifier.post",
+      "kind": "app"
+    },
+    {
+      "id": "a3",
+      "label": "OverlayManager.show",
+      "kind": "app"
+    },
+    {
+      "id": "a4",
+      "label": "PayloadLoader.load",
+      "kind": "app"
+    },
+    {
+      "id": "a5",
+      "label": "MainActivity.onResume",
+      "kind": "app"
+    },
+    {
+      "id": "a6",
+      "label": "Utils.isEmulator",
+      "kind": "app"
+    },
+    {
+      "id": "a7",
+      "label": "Analytics.track",
+      "kind": "app"
+    },
+    {
+      "id": "a8",
+      "label": "PayloadLoader.decrypt",
+      "kind": "app"
+    },
+    {
+      "id": "a9",
+      "label": "BootReceiver.onReceive",
+      "kind": "app"
+    },
+    {
+      "id": "a10",
+      "label": "AccessibilityHelper.onEvent",
+      "kind": "app"
+    },
+    {
+      "id": "a11",
+      "label": "Utils.getDeviceInfo",
+      "kind": "app"
+    },
+    {
+      "id": "a12",
+      "label": "SplashActivity.onCreate",
+      "kind": "app"
+    },
+    {
+      "id": "a13",
+      "label": "MainActivity.onCreate",
+      "kind": "app"
+    },
+    {
+      "id": "a14",
+      "label": "ContactsUploader.run",
+      "kind": "app"
+    },
+    {
+      "id": "a15",
+      "label": "Updater.downloadApk",
+      "kind": "app"
+    },
+    {
+      "id": "f0",
+      "label": "Context.startService",
+      "kind": "framework"
+    },
+    {
+      "id": "f1",
+      "label": "Base64.decode",
+      "kind": "framework"
+    },
+    {
+      "id": "f2",
+      "label": "SharedPreferences.edit",
+      "kind": "framework"
+    },
+    {
+      "id": "f3",
+      "label": "HttpURLConnection.connect",
+      "kind": "framework"
+    },
+    {
+      "id": "f4",
+      "label": "PackageManager.getInstalledPackages",
+      "kind": "framework"
+    },
+    {
+      "id": "f5",
+      "label": "Intent.<init>",
+      "kind": "framework"
+    },
+    {
+      "id": "f6",
+      "label": "JSONObject.<init>",
+      "kind": "framework"
+    },
+    {
+      "id": "f7",
+      "label": "Context.getSystemService",
+      "kind": "framework"
+    },
+    {
+      "id": "f8",
+      "label": "Log.d",
+      "kind": "framework"
+    },
+    {
+      "id": "f9",
+      "label": "File.<init>",
+      "kind": "framework"
+    },
+    {
+      "id": "f10",
+      "label": "Handler.postDelayed",
+      "kind": "framework"
+    },
+    {
+      "id": "f11",
+      "label": "Activity.startActivity",
+      "kind": "framework"
+    },
+    {
+      "id": "f12",
+      "label": "AlarmManager.setRepeating",
+      "kind": "framework"
+    },
+    {
+      "id": "s0",
+      "label": "Runtime.exec",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s1",
+      "label": "TelephonyManager.getDeviceId",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s2",
+      "label": "TelephonyManager.getLine1Number",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s3",
+      "label": "NotificationListenerService.getActiveNotifications",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s4",
+      "label": "Cipher.doFinal",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s5",
+      "label": "DevicePolicyManager.lockNow",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s6",
+      "label": "AudioRecord.startRecording",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s7",
+      "label": "LocationManager.getLastKnownLocation",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s8",
+      "label": "AccessibilityService.performGlobalAction",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s9",
+      "label": "SmsManager.sendTextMessage",
+      "kind": "sensitive_api"
+    }
+  ],
+  "edges": [
+    {
+      "source": "a2",
+      "target": "a3"
+    },
+    {
+      "source": "a1",
+      "target": "a4"
+    },
+    {
+      "source": "a0",
+      "target": "a5"
+    },
+    {
+      "source": "a1",
+      "target": "a6"
+    },
+    {
+      "source": "a0",
+      "target": "a7"
+    },
+    {
+      "source": "a1",
+      "target": "a8"
+    },
+    {
+      "source": "a2",
+      "target": "a9"
+    },
+    {
+      "source": "a2",
+      "target": "a10"
+    },
+    {
+      "source": "a0",
+      "target": "a11"
+    },
+    {
+      "source": "a1",
+      "target": "a12"
+    },
+    {
+      "source": "a2",
+      "target": "a13"
+    },
+    {
+      "source": "a1",
+      "target": "a14"
+    },
+    {
+      "source": "a1",
+      "target": "a15"
+    },
+    {
+      "source": "a3",
+      "target": "a15"
+    },
+    {
+      "source": "a7",
+      "target": "a13"
+    },
+    {
+      "source": "a8",
+      "target": "a11"
+    },
+    {
+      "source": "a9",
+      "target": "a15"
+    },
+    {
+      "source": "a4",
+      "target": "f0"
+    },
+    {
+      "source": "a4",
+      "target": "f1"
+    },
+    {
+      "source": "a9",
+      "target": "f2"
+    },
+    {
+      "source": "a14",
+      "target": "f3"
+    },
+    {
+      "source": "a11",
+      "target": "f4"
+    },
+    {
+      "source": "a6",
+      "target": "f5"
+    },
+    {
+      "source": "a12",
+      "target": "f6"
+    },
+    {
+      "source": "a6",
+      "target": "f7"
+    },
+    {
+      "source": "a4",
+      "target": "f8"
+    },
+    {
+      "source": "a10",
+      "target": "f9"
+    },
+    {
+      "source": "a15",
+      "target": "f10"
+    },
+    {
+      "source": "a6",
+      "target": "f11"
+    },
+    {
+      "source": "a7",
+      "target": "f12"
+    },
+    {
+      "source": "a12",
+      "target": "s0"
+    },
+    {
+      "source": "a6",
+      "target": "s1"
+    },
+    {
+      "source": "a9",
+      "target": "s2"
+    },
+    {
+      "source": "a7",
+      "target": "s3"
+    },
+    {
+      "source": "a3",
+      "target": "s4"
+    },
+    {
+      "source": "a7",
+      "target": "s5"
+    },
+    {
+      "source": "a7",
+      "target": "s6"
+    },
+    {
+      "source": "a4",
+      "target": "s7"
+    },
+    {
+      "source": "a12",
+      "target": "s8"
+    },
+    {
+      "source": "a3",
+      "target": "s9"
+    },
+    {
+      "source": "a5",
+      "target": "f11"
+    },
+    {
+      "source": "a9",
+      "target": "s0"
+    },
+    {
+      "source": "a11",
+      "target": "f0"
+    },
+    {
+      "source": "a5",
+      "target": "f0"
+    },
+    {
+      "source": "a9",
+      "target": "f0"
+    },
+    {
+      "source": "a10",
+      "target": "s0"
+    },
+    {
+      "source": "a2",
+      "target": "f7"
+    },
+    {
+      "source": "a14",
+      "target": "s1"
+    },
+    {
+      "source": "a10",
+      "target": "s8"
+    }
+  ]
+}

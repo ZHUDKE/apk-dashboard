@@ -1,0 +1,194 @@
+{
+  "sha256": "dcfc03c07607367818c2eec52f23ea3c9ca2ed4776b52feec94d0c78185cd0c1",
+  "nodes": [
+    {
+      "id": "a0",
+      "label": "OverlayManager.show",
+      "kind": "app"
+    },
+    {
+      "id": "a1",
+      "label": "ConfigClient.fetch",
+      "kind": "app"
+    },
+    {
+      "id": "a2",
+      "label": "Analytics.track",
+      "kind": "app"
+    },
+    {
+      "id": "a3",
+      "label": "Updater.downloadApk",
+      "kind": "app"
+    },
+    {
+      "id": "a4",
+      "label": "CommandHandler.dispatch",
+      "kind": "app"
+    },
+    {
+      "id": "a5",
+      "label": "AccessibilityHelper.onEvent",
+      "kind": "app"
+    },
+    {
+      "id": "a6",
+      "label": "MainActivity.onCreate",
+      "kind": "app"
+    },
+    {
+      "id": "a7",
+      "label": "Utils.getDeviceInfo",
+      "kind": "app"
+    },
+    {
+      "id": "f0",
+      "label": "Context.startService",
+      "kind": "framework"
+    },
+    {
+      "id": "f1",
+      "label": "HttpURLConnection.connect",
+      "kind": "framework"
+    },
+    {
+      "id": "f2",
+      "label": "JSONObject.<init>",
+      "kind": "framework"
+    },
+    {
+      "id": "f3",
+      "label": "Handler.postDelayed",
+      "kind": "framework"
+    },
+    {
+      "id": "f4",
+      "label": "AlarmManager.setRepeating",
+      "kind": "framework"
+    },
+    {
+      "id": "f5",
+      "label": "Activity.startActivity",
+      "kind": "framework"
+    },
+    {
+      "id": "s0",
+      "label": "AccessibilityService.performGlobalAction",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s1",
+      "label": "LocationManager.getLastKnownLocation",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s2",
+      "label": "TelephonyManager.getDeviceId",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s3",
+      "label": "SmsManager.sendTextMessage",
+      "kind": "sensitive_api"
+    },
+    {
+      "id": "s4",
+      "label": "TelephonyManager.getLine1Number",
+      "kind": "sensitive_api"
+    }
+  ],
+  "edges": [
+    {
+      "source": "a1",
+      "target": "a2"
+    },
+    {
+      "source": "a0",
+      "target": "a3"
+    },
+    {
+      "source": "a0",
+      "target": "a4"
+    },
+    {
+      "source": "a1",
+      "target": "a5"
+    },
+    {
+      "source": "a0",
+      "target": "a6"
+    },
+    {
+      "source": "a1",
+      "target": "a7"
+    },
+    {
+      "source": "a4",
+      "target": "a5"
+    },
+    {
+      "source": "a5",
+      "target": "a6"
+    },
+    {
+      "source": "a6",
+      "target": "f0"
+    },
+    {
+      "source": "a4",
+      "target": "f1"
+    },
+    {
+      "source": "a4",
+      "target": "f2"
+    },
+    {
+      "source": "a6",
+      "target": "f3"
+    },
+    {
+      "source": "a7",
+      "target": "f4"
+    },
+    {
+      "source": "a4",
+      "target": "f5"
+    },
+    {
+      "source": "a7",
+      "target": "s0"
+    },
+    {
+      "source": "a6",
+      "target": "s1"
+    },
+    {
+      "source": "a3",
+      "target": "s2"
+    },
+    {
+      "source": "a3",
+      "target": "s3"
+    },
+    {
+      "source": "a6",
+      "target": "s4"
+    },
+    {
+      "source": "a4",
+      "target": "s2"
+    },
+    {
+      "source": "a6",
+      "target": "s0"
+    },
+    {
+      "source": "a0",
+      "target": "f3"
+    },
+    {
+      "source": "a4",
+      "target": "s3"
+    }
+  ]
+}

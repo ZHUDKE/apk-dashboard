@@ -1,12 +1,14 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { setupListeners } from '@reduxjs/toolkit/query';
 import { authReducer } from '@/features/auth';
+import { jobsReducer } from '@/features/jobs';
 import { baseApi } from '@/shared/api/baseApi';
 import { listenerMiddleware, registerAppListeners } from './listeners';
 
 const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
   auth: authReducer,
+  jobs: jobsReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

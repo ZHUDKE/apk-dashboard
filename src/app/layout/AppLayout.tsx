@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router';
+import { NotificationBellContainer, ToasterContainer, useSettingsSync } from '@/features/alerts';
 import { UserMenuContainer } from '@/features/auth';
 import { LastSampleLinkContainer } from '@/features/samples';
 import styles from './AppLayout.module.css';
@@ -10,6 +11,8 @@ const NAV_ITEMS = [
 ];
 
 export function AppLayout() {
+  useSettingsSync();
+
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
@@ -39,6 +42,7 @@ export function AppLayout() {
         <header className={styles.header}>
           <span className={styles.headerTitle}>Android APK classification by features and call graphs</span>
           <div className={styles.headerRight}>
+            <NotificationBellContainer />
             <UserMenuContainer />
           </div>
         </header>
@@ -46,6 +50,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <ToasterContainer />
     </div>
   );
 }

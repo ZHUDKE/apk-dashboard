@@ -1,6 +1,7 @@
 /**
- * In-memory fake backend state. It lives in the browser tab, so a page reload
- * resets jobs and settings to their initial values.
+ * Fake backend state. Samples and graphs are static fixtures. Jobs and settings
+ * are kept in memory and mirrored to localStorage, so they survive a page reload
+ * like they would on a real server.
  */
 import type {
   AnalysisJob,
@@ -42,15 +43,42 @@ const samples: Sample[] = samplesJson as Sample[];
 const baseImportance: FeatureImportance[] = importanceJson;
 const graphs = new Map<string, CallGraph>(Object.values(graphModules).map((graph) => [graph.sha256, graph]));
 
-let settings: Settings = {
+const STORAGE_KEY = 'apk-dashboard.mock-server';
+const DEFAULT_SETTINGS: Settings = {
   confidenceThreshold: 0.7,
   pollingIntervalMs: 1000,
   notificationsEnabled: true,
 };
 
-let jobs: StoredJob[] = [];
+interface PersistedState {
+  settings: Settings;
+  jobs: StoredJob[];
+  jobCounter: number;
+}
+
+function loadPersisted(): PersistedState | null {
+  try {
+    const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as PersistedState) : null;
+  } catch {
+    return null;
+  }
+}
+
+function persist(): void {
+  try {
+    const state: PersistedState = { settings, jobs, jobCounter };
+    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Persistence is a convenience. The mock server still works in memory.
+  }
+}
+
+const persisted = loadPersisted();
+let settings: Settings = persisted?.settings ?? DEFAULT_SETTINGS;
+let jobs: StoredJob[] = persisted?.jobs ?? [];
+let jobCounter = persisted?.jobCounter ?? 0;
 let archive: AnalysisJob[] = createArchive();
-let jobCounter = 0;
 
 function createArchive(): AnalysisJob[] {
   // A few finished jobs from "earlier sessions" so the history block is never empty.
@@ -234,6 +262,7 @@ export const db = {
       willFail: Math.random() < FAILURE_RATE,
     };
     jobs.push(job);
+    persist();
     return toPublicJob(job);
   },
 
@@ -249,6 +278,7 @@ export const db = {
 
   updateSettings(next: Settings): Settings {
     settings = next;
+    persist();
     return settings;
   },
 
@@ -257,6 +287,11 @@ export const db = {
     jobs = [];
     archive = createArchive();
     jobCounter = 0;
-    settings = { confidenceThreshold: 0.7, pollingIntervalMs: 1000, notificationsEnabled: true };
+    settings = DEFAULT_SETTINGS;
+    try {
+      globalThis.localStorage?.removeItem(STORAGE_KEY);
+    } catch {
+      // Nothing to clean up.
+    }
   },
 };
